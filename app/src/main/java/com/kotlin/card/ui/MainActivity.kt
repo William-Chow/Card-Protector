@@ -32,6 +32,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -484,7 +485,8 @@ class MainActivity : ComponentActivity() {
                     AndroidView(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 14.dp),
+                            .padding(horizontal = 14.dp)
+                            .padding(top = 4.dp),
                         factory = { ctx ->
                             AdView(ctx).apply {
                                 setAdSize(AdSize.BANNER)
@@ -493,6 +495,17 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                     )
+                    // Dead zone between the ad and the Single/Batch tabs. With
+                    // only 8dp between them, taps meant for a tab landed on the
+                    // banner: it ran a 12% CTR against roughly 1% for a banner
+                    // nobody hits by mistake, and AdMob counts accidental clicks
+                    // as invalid traffic. The divider marks where the app starts.
+                    Spacer(Modifier.height(12.dp))
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 14.dp),
+                        color = colors.outlineVariant
+                    )
+                    Spacer(Modifier.height(8.dp))
                 }
 
                 // ── Single / Batch mode tabs ─────────────────────────────────
