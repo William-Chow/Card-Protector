@@ -2,8 +2,8 @@ import java.io.FileInputStream
 import java.util.Properties
 
 plugins {
+    // AGP 9 compiles Kotlin itself (built-in Kotlin), so there is no kotlin-android plugin here.
     alias(libs.plugins.android.application)
-    alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
@@ -58,6 +58,9 @@ android {
         }
         release {
             minifyEnabled = true
+            // R8 strips unused code; without this the resources it orphans stay in
+            // the bundle. Play flagged it on 5.2.
+            shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             // Production AdMob unit IDs (only used in signed release builds).
             buildConfigField "String", "ADMOB_BANNER", "\"ca-app-pub-4541063798492496/2428797453\""
@@ -73,12 +76,11 @@ android {
             }
         }
     }
+    // Built-in Kotlin takes its jvmTarget from targetCompatibility, so there is no
+    // kotlinOptions block.
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        jvmTarget = '1.8'
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
     buildFeatures {
         compose = true
