@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -46,6 +47,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -179,6 +181,13 @@ class MainActivity : ComponentActivity() {
                 ThemeMode.System -> isSystemInDarkTheme()
                 ThemeMode.Dark -> true
                 ThemeMode.Light -> false
+            }
+            // Draw behind the system bars on every API level, not only where
+            // Android 15 forces it (Play flagged 5.2 for relying on that), with
+            // bar icons that follow the in-app theme rather than the system one.
+            DisposableEffect(darkTheme) {
+                enableEdgeToEdgeFor(darkTheme)
+                onDispose {}
             }
             CardProTheme(darkTheme = darkTheme) {
                 MainScreen(
@@ -440,6 +449,9 @@ class MainActivity : ComponentActivity() {
             Column(
                 modifier = Modifier
                     .padding(innerPadding)
+                    // The Scaffold already pads for the navigation bar, so the
+                    // CTA's imePadding must only add what the keyboard adds.
+                    .consumeWindowInsets(innerPadding)
                     .fillMaxSize()
             ) {
                 // ── Slim header ──────────────────────────────────────────────

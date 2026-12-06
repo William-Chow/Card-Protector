@@ -9,8 +9,9 @@
         <item name="colorSecondary">@color/teal_200</item>
         <item name="colorSecondaryVariant">@color/teal_200</item>
         <item name="colorOnSecondary">@color/black</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <!-- No status bar colour: every activity draws edge to edge (see
+             EdgeToEdge.kt), and android:statusBarColor is deprecated from
+             Android 15. -->
         <!-- Customize your theme here. -->
     </style>
 </resources>
