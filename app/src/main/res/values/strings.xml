@@ -6,8 +6,9 @@
 
     <!-- ── Main screen ─────────────────────────────────────────────────────── -->
     <string name="on_device">On-device</string>
-    <string name="tab_single">Single card</string>
-    <string name="tab_batch">Batch text</string>
+    <string name="tab_photo">Photo</string>
+    <string name="tab_single">Card</string>
+    <string name="tab_batch">Text</string>
     <string name="card_number">Card Number</string>
 
     <string name="action_copy">Copy</string>
@@ -17,6 +18,7 @@
     <string name="action_copy_result">Copy result</string>
     <string name="cta_copy_card">Copy masked card</string>
     <string name="cta_copy_text">Copy masked text</string>
+    <string name="cta_choose_photo">Choose screenshot or photo</string>
 
     <string name="copied_card">Copied masked card</string>
     <string name="copied_text">Copied masked text</string>
@@ -27,6 +29,30 @@
     <string name="batch_nothing">Nothing sensitive detected</string>
     <string name="result">Result</string>
     <string name="result_placeholder">Masked text appears here</string>
+
+    <!-- ── The Photo tab ───────────────────────────────────────────────────── -->
+    <string name="photo_intro_title">Hide details in a screenshot</string>
+    <string name="photo_intro_body">Card Pro reads the picture on this phone and covers card numbers, phone numbers, emails, IC numbers, bank accounts and passwords for you. Drag over anything else you want to hide, like a name or an address.</string>
+    <string name="photo_intro_tip">Quicker: after taking a screenshot, tap Share and choose Card Pro.</string>
+
+    <!-- ── The photo screen ────────────────────────────────────────────────── -->
+    <string name="photo_title">Hide details</string>
+    <string name="photo_close">Close</string>
+    <string name="photo_undo">Undo</string>
+    <string name="photo_reading">Reading the picture on this phone…</string>
+    <string name="photo_found">Covered: %1$s</string>
+    <string name="photo_none">Nothing sensitive found. Drag over anything you want to hide.</string>
+    <string name="photo_hint">Drag to cover more · tap a box to uncover it</string>
+    <string name="photo_style_solid">Black box</string>
+    <string name="photo_style_pixelate">Pixelate</string>
+    <string name="photo_share">Share</string>
+    <string name="photo_save">Save</string>
+    <string name="photo_saved">Saved to Pictures/Card Pro</string>
+    <string name="photo_save_failed">Couldn\'t save the picture</string>
+    <string name="photo_open_failed">Couldn\'t open this picture. Try another one.</string>
+    <string name="photo_privacy">Read on this phone, never uploaded. Location and camera details are not copied.</string>
+    <!-- Spoken description of the picture area; %1$d is how many boxes cover it. -->
+    <string name="photo_a11y">Picture being edited, %1$d areas covered. Drag to cover more, tap a box to remove it.</string>
 
     <!-- ── The Reveal control ──────────────────────────────────────────────── -->
     <!-- Scoped on purpose: the slider only ever governs card numbers. -->

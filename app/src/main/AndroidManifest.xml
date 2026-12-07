@@ -53,6 +53,21 @@
             </intent-filter>
         </activity>
 
+        <!-- The photo screen. Also the target for "Share → Card Pro" on an
+             image, so a fresh screenshot goes straight to it from the
+             screenshot preview or the gallery. -->
+        <activity android:name="com.kotlin.card.photo.PhotoRedactActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity">
+            <!-- No label of its own: the share sheet shows the app's name. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

@@ -117,6 +117,11 @@ dependencies {
     // For Kotlin users, also import the Kotlin extensions library for Play In-App Update:
     implementation(libs.app.update.ktx)
 
+    // On-device text recognition for the photo screen. The bundled model ships
+    // inside the app: no download, works offline, and pictures never leave the
+    // phone. See PhotoScanner.
+    implementation libs.mlkit.text.recognition
+
     // Admob
     implementation libs.play.services.ads
     // Consent. Already on the classpath through play-services-ads, but this

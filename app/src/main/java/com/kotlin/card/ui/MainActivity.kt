@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -96,6 +97,7 @@ import com.kotlin.card.filter.extractFirstCardDigits
 import com.kotlin.card.filter.keepCounts
 import com.kotlin.card.filter.maskNumber
 import com.kotlin.card.filter.summarizeCounts
+import com.kotlin.card.photo.PhotoRedactActivity
 import com.kotlin.card.ui.theme.CardProTheme
 import com.kotlin.card.ui.theme.Success
 import com.kotlin.card.ui.theme.ThemeMode
@@ -107,7 +109,16 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private enum class ScreenMode { Single, Batch }
+private enum class ScreenMode { Photo, Single, Batch }
+
+/**
+ * Interstitial frequency cap. The first ones a session would show are skipped
+ * outright, and after that one is shown at most every few minutes: 5.2 showed one
+ * on every tap of the main button and the unit ran an 11% click rate, the
+ * accidental-click pattern AdMob deducts for.
+ */
+private const val INTERSTITIAL_FREE_ACTIONS = 2
+private const val INTERSTITIAL_MIN_GAP_MS = 4 * 60 * 1000L
 
 /**
  * The largest paste the batch field accepts. One rule bounds two things: the
@@ -138,6 +149,33 @@ private val ThemeModeSaver =
 class MainActivity : ComponentActivity() {
 
     private var mInterstitialAd: InterstitialAd? = null
+
+    /** Completed actions this session, and when the last interstitial showed. */
+    private var completedActions = 0
+    private var lastInterstitialAt = 0L
+
+    /**
+     * Photo tab: the system photo picker (no storage permission, and the app
+     * sees only the one picture chosen), then the editor. A finished export
+     * there is a natural break, and the one place outside the main button where
+     * an interstitial may show.
+     */
+    private val photoEditor = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) maybeShowInterstitial()
+    }
+    private val photoPicker = registerForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) {
+            photoEditor.launch(
+                Intent(this, PhotoRedactActivity::class.java)
+                    .setData(uri)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            )
+        }
+    }
 
     /**
      * The share / selection payload, held as state rather than read inline so a
@@ -194,7 +232,12 @@ class MainActivity : ComponentActivity() {
                     sharedText = sharedText,
                     shareToken = shareToken,
                     prefs = prefs,
-                    onCommit = { showInterstitial() },
+                    onCommit = { maybeShowInterstitial() },
+                    onChoosePhoto = {
+                        photoPicker.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                        )
+                    },
                     themeMode = themeMode,
                     onThemeChange = {
                         themeMode = it
@@ -292,14 +335,19 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Show a pre-loaded interstitial if one is ready, then reload for next time.
-     * The masked result is computed live and never depends on this — a missing or
-     * failed ad simply shows nothing extra instead of blocking the output.
+     * Show a pre-loaded interstitial at a natural break — the user has just
+     * finished something — if the frequency cap allows one, then reload for
+     * next time. The result never depends on this: a missing or failed ad simply
+     * shows nothing extra instead of blocking the output.
      */
-    private fun showInterstitial() {
+    private fun maybeShowInterstitial() {
         // Without this the reload below would fire an ad request on a user who
         // declined, or who was never asked because no form is published yet.
         if (!adsAllowed) return
+        completedActions++
+        if (completedActions <= INTERSTITIAL_FREE_ACTIONS) return
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (lastInterstitialAt != 0L && now - lastInterstitialAt < INTERSTITIAL_MIN_GAP_MS) return
         val ad = mInterstitialAd
         if (ad == null) {
             loadInterstitial()
@@ -316,6 +364,7 @@ class MainActivity : ComponentActivity() {
                 loadInterstitial()
             }
         }
+        lastInterstitialAt = now
         ad.show(this@MainActivity)
     }
 
@@ -336,6 +385,7 @@ class MainActivity : ComponentActivity() {
         shareToken: Int,
         prefs: RedactPrefs,
         onCommit: () -> Unit,
+        onChoosePhoto: () -> Unit,
         themeMode: ThemeMode,
         onThemeChange: (ThemeMode) -> Unit,
         adsAllowed: Boolean,
@@ -366,7 +416,7 @@ class MainActivity : ComponentActivity() {
         // the launch Intent) and is not covered by allowBackup. It never leaves
         // the device, so the "On-device" badge still holds.
         var screenMode by rememberSaveable(stateSaver = ScreenModeSaver) {
-            mutableStateOf(ScreenMode.Single)
+            mutableStateOf(ScreenMode.Photo)
         }
         var cardNumber by rememberSaveable { mutableStateOf("") }
         var batchText by rememberSaveable { mutableStateOf("") }
@@ -440,7 +490,11 @@ class MainActivity : ComponentActivity() {
         val hasInput = cardNumber.isNotEmpty()
         val brand = CardTools.detectBrand(cardNumber)
         val luhnOk = hasInput && CardTools.isLuhnValid(cardNumber)
-        val canCommit = if (screenMode == ScreenMode.Single) hasInput else batchReady
+        val canCommit = when (screenMode) {
+            ScreenMode.Photo -> true
+            ScreenMode.Single -> hasInput
+            ScreenMode.Batch -> batchReady
+        }
 
         Scaffold(
             snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -520,22 +574,26 @@ class MainActivity : ComponentActivity() {
                     Spacer(Modifier.height(8.dp))
                 }
 
-                // ── Single / Batch mode tabs ─────────────────────────────────
+                // ── Photo / Text / Card mode tabs ────────────────────────────
+                // Photo first: covering a screenshot before sharing it is what
+                // people look for; text and single cards are the narrower jobs.
                 SingleChoiceSegmentedButtonRow(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 14.dp, vertical = 8.dp)
                 ) {
-                    SegmentedButton(
-                        selected = screenMode == ScreenMode.Single,
-                        onClick = { screenMode = ScreenMode.Single },
-                        shape = SegmentedButtonDefaults.itemShape(0, 2)
-                    ) { Text(getString(R.string.tab_single)) }
-                    SegmentedButton(
-                        selected = screenMode == ScreenMode.Batch,
-                        onClick = { screenMode = ScreenMode.Batch },
-                        shape = SegmentedButtonDefaults.itemShape(1, 2)
-                    ) { Text(getString(R.string.tab_batch)) }
+                    val tabs = listOf(
+                        ScreenMode.Photo to R.string.tab_photo,
+                        ScreenMode.Batch to R.string.tab_batch,
+                        ScreenMode.Single to R.string.tab_single
+                    )
+                    tabs.forEachIndexed { index, (mode, label) ->
+                        SegmentedButton(
+                            selected = screenMode == mode,
+                            onClick = { screenMode = mode },
+                            shape = SegmentedButtonDefaults.itemShape(index, tabs.size)
+                        ) { Text(getString(label), maxLines = 1) }
+                    }
                 }
 
                 Column(
@@ -546,7 +604,9 @@ class MainActivity : ComponentActivity() {
                 ) {
                     Spacer(Modifier.height(8.dp))
 
-                    if (screenMode == ScreenMode.Single) {
+                    if (screenMode == ScreenMode.Photo) {
+                        PhotoIntro()
+                    } else if (screenMode == ScreenMode.Single) {
                         // ── Hero ─────────────────────────────────────────────
                         CardHero(
                             masked = singleMasked,
@@ -814,44 +874,47 @@ class MainActivity : ComponentActivity() {
                                 color = colors.onSurfaceVariant
                             )
 
-                            Spacer(Modifier.height(16.dp))
+                            // A picture is covered with boxes, not glyphs.
+                            if (screenMode != ScreenMode.Photo) {
+                                Spacer(Modifier.height(16.dp))
 
-                            Text(
-                                text = getString(R.string.masked),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = colors.onSurfaceVariant
-                            )
-                            Spacer(Modifier.height(6.dp))
-                            Row(
-                                modifier = Modifier.horizontalScroll(rememberScrollState()),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                symbols.forEachIndexed { index, symbol ->
-                                    FilterChip(
-                                        selected = maskSymbolIndex == index,
-                                        onClick = {
-                                            maskSymbolIndex = index
-                                            prefs.maskSymbolIndex = index
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        },
-                                        // The glyph is the whole label, so without
-                                        // this a screen reader offers ten chips
-                                        // announced as "bullet", "caret" or
-                                        // nothing at all.
-                                        modifier = Modifier.semantics {
-                                            contentDescription =
-                                                getString(
-                                                R.string.mask_with,
-                                                symbolNames.getOrElse(index) { symbol.toString() }
-                                            )
-                                        },
-                                        label = {
-                                            Text(
-                                                text = symbol.toString(),
-                                                modifier = Modifier.clearAndSetSemantics { }
-                                            )
-                                        }
-                                    )
+                                Text(
+                                    text = getString(R.string.masked),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = colors.onSurfaceVariant
+                                )
+                                Spacer(Modifier.height(6.dp))
+                                Row(
+                                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    symbols.forEachIndexed { index, symbol ->
+                                        FilterChip(
+                                            selected = maskSymbolIndex == index,
+                                            onClick = {
+                                                maskSymbolIndex = index
+                                                prefs.maskSymbolIndex = index
+                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            },
+                                            // The glyph is the whole label, so without
+                                            // this a screen reader offers ten chips
+                                            // announced as "bullet", "caret" or
+                                            // nothing at all.
+                                            modifier = Modifier.semantics {
+                                                contentDescription =
+                                                    getString(
+                                                    R.string.mask_with,
+                                                    symbolNames.getOrElse(index) { symbol.toString() }
+                                                )
+                                            },
+                                            label = {
+                                                Text(
+                                                    text = symbol.toString(),
+                                                    modifier = Modifier.clearAndSetSemantics { }
+                                                )
+                                            }
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -879,6 +942,10 @@ class MainActivity : ComponentActivity() {
                     // primary CTA whose only observable effect is an ad is the
                     // one thing it must not be.
                     onClick = {
+                        if (screenMode == ScreenMode.Photo) {
+                            onChoosePhoto()
+                            return@Button
+                        }
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         commitPulse++
                         val single = screenMode == ScreenMode.Single
@@ -892,11 +959,13 @@ class MainActivity : ComponentActivity() {
                     }
                 ) {
                     Text(
-                        text = if (screenMode == ScreenMode.Single) {
-                            getString(R.string.cta_copy_card)
-                        } else {
-                            getString(R.string.cta_copy_text)
-                        }
+                        text = getString(
+                            when (screenMode) {
+                                ScreenMode.Photo -> R.string.cta_choose_photo
+                                ScreenMode.Single -> R.string.cta_copy_card
+                                ScreenMode.Batch -> R.string.cta_copy_text
+                            }
+                        )
                     )
                 }
             }

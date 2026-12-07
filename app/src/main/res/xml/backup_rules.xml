@@ -6,7 +6,7 @@
     This shipped as the scaffolding template: every rule commented out, which
     under android:allowBackup="true" means *everything* the app writes is copied
     to the user's cloud backup. That was survivable only by accident — the app
-    stores four presentation integers and nothing else — and RedactPrefs carries
+    stores five presentation integers and nothing else — and RedactPrefs carries
     a comment saying as much, which is a note asking to be read rather than a
     control.
 

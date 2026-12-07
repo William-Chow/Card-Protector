@@ -16,8 +16,9 @@
 
     <!-- ── Skrin utama ─────────────────────────────────────────────────────── -->
     <string name="on_device">Dalam peranti</string>
-    <string name="tab_single">Satu kad</string>
-    <string name="tab_batch">Teks pukal</string>
+    <string name="tab_photo">Foto</string>
+    <string name="tab_single">Kad</string>
+    <string name="tab_batch">Teks</string>
     <string name="card_number">Nombor Kad</string>
 
     <string name="action_copy">Salin</string>
@@ -27,6 +28,30 @@
     <string name="action_copy_result">Salin keputusan</string>
     <string name="cta_copy_card">Salin kad bertopeng</string>
     <string name="cta_copy_text">Salin teks bertopeng</string>
+    <string name="cta_choose_photo">Pilih tangkapan skrin atau foto</string>
+
+    <!-- ── Tab Foto ────────────────────────────────────────────────────────── -->
+    <string name="photo_intro_title">Sembunyikan butiran dalam tangkapan skrin</string>
+    <string name="photo_intro_body">Card Pro membaca gambar dalam telefon ini dan menutup nombor kad, nombor telefon, e-mel, nombor IC, akaun bank dan kata laluan untuk anda. Seret pada apa-apa lagi yang ingin disembunyikan, seperti nama atau alamat.</string>
+    <string name="photo_intro_tip">Lebih pantas: selepas mengambil tangkapan skrin, ketik Kongsi dan pilih Card Pro.</string>
+
+    <!-- ── Skrin foto ──────────────────────────────────────────────────────── -->
+    <string name="photo_title">Sembunyikan butiran</string>
+    <string name="photo_close">Tutup</string>
+    <string name="photo_undo">Buat asal</string>
+    <string name="photo_reading">Membaca gambar dalam telefon ini…</string>
+    <string name="photo_found">Ditutup: %1$s</string>
+    <string name="photo_none">Tiada maklumat sensitif ditemui. Seret pada apa-apa yang ingin disembunyikan.</string>
+    <string name="photo_hint">Seret untuk tutup lagi · ketik kotak untuk membukanya</string>
+    <string name="photo_style_solid">Kotak hitam</string>
+    <string name="photo_style_pixelate">Piksel</string>
+    <string name="photo_share">Kongsi</string>
+    <string name="photo_save">Simpan</string>
+    <string name="photo_saved">Disimpan ke Pictures/Card Pro</string>
+    <string name="photo_save_failed">Gambar tidak dapat disimpan</string>
+    <string name="photo_open_failed">Gambar ini tidak dapat dibuka. Cuba gambar lain.</string>
+    <string name="photo_privacy">Dibaca dalam telefon ini, tidak dimuat naik. Butiran lokasi dan kamera tidak disalin.</string>
+    <string name="photo_a11y">Gambar sedang disunting, %1$d kawasan ditutup. Seret untuk tutup lagi, ketik kotak untuk membuangnya.</string>
 
     <string name="copied_card">Kad bertopeng disalin</string>
     <string name="copied_text">Teks bertopeng disalin</string>
