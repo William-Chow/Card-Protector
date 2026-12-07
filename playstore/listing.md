@@ -12,8 +12,9 @@ en-US / en-GB, then de-DE; countries US, Germany, India, Ethiopia.
 
 ## Title
 
-Current: `Card Number Protector`. Renaming is the user's decision. Proposed:
-`Card Pro: Redact Screenshots` (28) — the in-app name plus the job people search for.
+Was `Card Number Protector`. Changed with 5.3 to `Card Pro: Redact Screenshots` (28) —
+the in-app name plus the job people search for. The title stays English in every
+language (it is a name).
 
 ## en-US
 
@@ -35,7 +36,7 @@ TEXT: MASK A MESSAGE OR A LOG
 Paste any text — an email, a support ticket, a log file, a chat — and every sensitive value in it is masked at once. Copy or share the result.
 
 REDACT IN ANY APP
-Select text in WhatsApp, Gmail, Notes or any other app, tap "Redact" in the text menu, and the selection is replaced with a masked copy.
+Select text in a chat, email or notes app — any app — tap "Redact" in the text menu, and the selection is replaced with a masked copy.
 
 CARD: SHARE ONLY THE LAST 4 DIGITS
 Type or paste a card number to get a masked version like **** **** **** 1234. Choose which digits stay visible, check the card brand and checksum, and copy it, share it or send it as a card image.
@@ -72,7 +73,7 @@ TEKS: TOPENGKAN MESEJ ATAU LOG
 Tampal apa-apa teks — e-mel, tiket sokongan, fail log, sembang — dan setiap nilai sensitif di dalamnya ditopengkan sekali gus. Salin atau kongsi hasilnya.
 
 TAPIS DALAM MANA-MANA APL
-Pilih teks dalam WhatsApp, Gmail, Notes atau apl lain, ketik "Tapis" dalam menu teks, dan pilihan itu diganti dengan salinan bertopeng.
+Pilih teks dalam apl sembang, e-mel, nota atau apa-apa apl, ketik "Tapis" dalam menu teks, dan pilihan itu diganti dengan salinan bertopeng.
 
 KAD: KONGSI 4 DIGIT TERAKHIR SAHAJA
 Taip atau tampal nombor kad untuk mendapatkan versi bertopeng seperti **** **** **** 1234. Pilih digit yang kekal kelihatan, semak jenama kad dan checksum, kemudian salin, kongsi atau hantar sebagai imej kad.
@@ -107,7 +108,7 @@ TEXT: NACHRICHTEN UND LOGS MASKIEREN
 Füge beliebigen Text ein – E-Mail, Support-Ticket, Logdatei, Chat – und alle sensiblen Werte darin werden auf einmal maskiert. Ergebnis kopieren oder teilen.
 
 IN JEDER APP SCHWÄRZEN
-Markiere Text in WhatsApp, Gmail, Notizen oder einer anderen App, tippe im Textmenü auf „Redact“, und die Auswahl wird durch eine maskierte Kopie ersetzt.
+Markiere Text in einer Chat-, Mail- oder Notiz-App – in jeder App –, tippe im Textmenü auf „Redact“, und die Auswahl wird durch eine maskierte Kopie ersetzt.
 
 KARTE: NUR DIE LETZTEN 4 ZIFFERN TEILEN
 Gib eine Kartennummer ein und erhalte eine maskierte Version wie **** **** **** 1234. Wähle, welche Ziffern sichtbar bleiben, prüfe Kartenmarke und Prüfziffer und kopiere, teile oder versende sie als Kartenbild.
@@ -142,7 +143,7 @@ TEXTO: MASCARE UMA MENSAGEM OU UM LOG
 Cole qualquer texto — e-mail, chamado de suporte, arquivo de log, conversa — e todos os dados sensíveis são mascarados de uma vez. Copie ou compartilhe o resultado.
 
 TARJE EM QUALQUER APP
-Selecione um texto no WhatsApp, Gmail, Notas ou outro app, toque em "Redact" no menu de texto, e a seleção é substituída por uma cópia mascarada.
+Selecione um texto em um app de conversa, e-mail ou notas — em qualquer app — toque em "Redact" no menu de texto, e a seleção é substituída por uma cópia mascarada.
 
 CARTÃO: COMPARTILHE SÓ OS 4 ÚLTIMOS DÍGITOS
 Digite ou cole um número de cartão e receba uma versão mascarada como **** **** **** 1234. Escolha quais dígitos ficam visíveis, confira a bandeira e o dígito verificador e copie, compartilhe ou envie como imagem de cartão.
@@ -177,7 +178,7 @@ TEXTO: ENMASCARA UN MENSAJE O UN LOG
 Pega cualquier texto — un correo, un ticket de soporte, un archivo de log, un chat — y cada dato sensible se enmascara de una vez. Copia o comparte el resultado.
 
 CENSURA EN CUALQUIER APP
-Selecciona texto en WhatsApp, Gmail, Notas u otra app, toca "Redact" en el menú de texto, y la selección se reemplaza por una copia enmascarada.
+Selecciona texto en una app de chat, correo o notas —en cualquier app— toca "Redact" en el menú de texto, y la selección se reemplaza por una copia enmascarada.
 
 TARJETA: COMPARTE SOLO LOS ÚLTIMOS 4 DÍGITOS
 Escribe o pega un número de tarjeta y obtén una versión enmascarada como **** **** **** 1234. Elige qué dígitos quedan visibles, revisa la marca y el dígito verificador, y cópiala, compártela o envíala como imagen de tarjeta.
@@ -212,7 +213,7 @@ TEKS: SAMARKAN PESAN ATAU LOG
 Tempel teks apa pun — email, tiket dukungan, file log, chat — dan semua data sensitif di dalamnya disamarkan sekaligus. Salin atau bagikan hasilnya.
 
 SENSOR DI APLIKASI APA PUN
-Pilih teks di WhatsApp, Gmail, Catatan, atau aplikasi lain, ketuk "Redact" di menu teks, dan pilihan itu diganti dengan salinan yang disamarkan.
+Pilih teks di aplikasi chat, email, catatan, atau aplikasi apa pun, ketuk "Redact" di menu teks, dan pilihan itu diganti dengan salinan yang disamarkan.
 
 KARTU: BAGIKAN HANYA 4 DIGIT TERAKHIR
 Ketik atau tempel nomor kartu untuk mendapatkan versi tersamar seperti **** **** **** 1234. Pilih digit yang tetap terlihat, cek merek kartu dan checksum, lalu salin, bagikan, atau kirim sebagai gambar kartu.
@@ -226,3 +227,32 @@ PRIVASI SEJAK AWAL
 • Apa pun yang kamu samarkan tidak disimpan dan tidak masuk cadangan.
 
 Card Pro gratis dan menampilkan iklan.
+
+# Release notes — 5.3 (versionCode 8)
+
+Play limit: 500 characters per language.
+
+<en-US>
+New: hide card numbers, phone numbers, emails and account numbers in screenshots and photos. Pick a picture or share one to Card Pro, check the boxes, then share or save a covered copy. Everything is read on your phone; nothing is uploaded.
+Fewer full-screen ads, and ads are kept away from buttons.
+</en-US>
+<ms-MY>
+Baharu: sembunyikan nombor kad, nombor telefon, e-mel dan nombor akaun dalam tangkapan skrin dan foto. Pilih gambar atau kongsi ke Card Pro, semak kotak, kemudian kongsi atau simpan salinan yang ditutup. Semuanya dibaca dalam telefon anda; tiada yang dimuat naik.
+Kurang iklan skrin penuh, dan iklan dijauhkan daripada butang.
+</ms-MY>
+<de-DE>
+Neu: Kartennummern, Telefonnummern, E-Mails und Kontonummern in Screenshots und Fotos abdecken. Bild auswählen oder an Card Pro teilen, Kästen prüfen, dann abgedeckte Kopie teilen oder speichern. Alles wird auf deinem Handy gelesen, nichts wird hochgeladen.
+Weniger Vollbildwerbung, und Werbung steht nicht mehr neben Schaltflächen.
+</de-DE>
+<pt-BR>
+Novo: esconda números de cartão, telefones, e-mails e números de conta em capturas de tela e fotos. Escolha uma imagem ou compartilhe com o Card Pro, confira as caixas e compartilhe ou salve uma cópia coberta. Tudo é lido no seu celular; nada é enviado.
+Menos anúncios em tela cheia, e os anúncios ficam longe dos botões.
+</pt-BR>
+<es-419>
+Nuevo: oculta números de tarjeta, teléfonos, correos y números de cuenta en capturas y fotos. Elige una imagen o compártela con Card Pro, revisa los recuadros y comparte o guarda una copia cubierta. Todo se lee en tu teléfono; no se sube nada.
+Menos anuncios de pantalla completa, y los anuncios quedan lejos de los botones.
+</es-419>
+<id>
+Baru: samarkan nomor kartu, nomor telepon, email, dan nomor rekening di screenshot dan foto. Pilih gambar atau bagikan ke Card Pro, periksa kotaknya, lalu bagikan atau simpan salinan yang sudah ditutup. Semua dibaca di ponselmu; tidak ada yang diunggah.
+Lebih sedikit iklan layar penuh, dan iklan dijauhkan dari tombol.
+</id>

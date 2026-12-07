@@ -1,6 +1,6 @@
 """Count the store listing fields in listing.md against Play's limits."""
 import re, sys
-text = open(sys.argv[1] if len(sys.argv) > 1 else "listing.md", encoding="utf-8").read()
+text = open(sys.argv[1] if len(sys.argv) > 1 else "listing.md", encoding="utf-8").read().split("\n# Release notes")[0]
 for section in re.split(r"^## ", text, flags=re.M)[1:]:
     name = section.splitlines()[0]
     short = re.search(r"^Short:\n(.+)$", section, re.M)
