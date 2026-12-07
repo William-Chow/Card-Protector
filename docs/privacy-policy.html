@@ -51,20 +51,20 @@
 <body>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="updated">Card Number Protector (shown on your phone as &ldquo;Card Pro&rdquo;) &middot; Last updated: 27 October 2026</p>
+  <p class="updated">Card Number Protector (shown on your phone as &ldquo;Card Pro&rdquo;) &middot; Last updated: 6 December 2026</p>
 
   <section class="summary">
     <h2>The short version</h2>
     <ul>
-      <li>The card numbers and other text you mask are processed on your phone and never leave it.</li>
+      <li>The pictures, card numbers and other text you mask are processed on your phone and never leave it.</li>
       <li>There are no accounts. We never ask for your name, email address or any other personal details.</li>
-      <li>The app shows ads from Google AdMob and sends crash reports to Firebase Crashlytics. Those two Google services collect limited device information, described below.</li>
+      <li>The app shows ads from Google AdMob and sends crash reports to Firebase Crashlytics, and its on-device text recognition (Google ML Kit) sends anonymous diagnostics. These Google services collect limited device information, described below. None of them receives your pictures or your text.</li>
       <li>We do not sell your data.</li>
     </ul>
   </section>
 
   <h2>Who we are</h2>
-  <p>Card Number Protector is an Android app that masks card numbers and other sensitive details in text, so you can share it safely. In this policy, &ldquo;we&rdquo; means the developer of the app. You can reach us at <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a>.</p>
+  <p>Card Number Protector is an Android app that masks card numbers and other sensitive details in text and in pictures, so you can share them safely. In this policy, &ldquo;we&rdquo; means the developer of the app. You can reach us at <a href="mailto:work.dash10101@gmail.com">work.dash10101@gmail.com</a>.</p>
 
   <h2>The text you mask stays on your phone</h2>
   <p>Text you type into the app, paste into it, share to it from another app, or select and send to it with the &ldquo;Redact&rdquo; option is processed entirely on your device. It is never sent to us, to Google or to anyone else.</p>
@@ -75,8 +75,17 @@
     <li>If you share a card image, the app writes the masked image to its own private storage so that the app you share it with can read it. The image contains only the masked number.</li>
   </ul>
 
+  <h2>The pictures you cover stay on your phone</h2>
+  <p>When you choose a screenshot or photo &mdash; through Android&rsquo;s photo picker, or by sharing it to the app from another app &mdash; the app reads it on your device. The text in the picture is recognised on the device by Google ML Kit, whose recognition model is built into the app. The picture and the text read from it are never sent to us, to Google or to anyone else.</p>
+  <ul>
+    <li>The app only reads the picture you chose. It never changes or deletes the original, and it cannot see your other photos.</li>
+    <li>The covered copy goes only where you send it. When you share it, the app writes it to its own private storage so that the app you share it with can read it, and keeps only the latest one. When you tap Save, it is saved to the Pictures/Card Pro folder on your phone.</li>
+    <li>The covered copy is made from the picture&rsquo;s pixels alone, so the original&rsquo;s location, date and camera details (its EXIF data) are not copied into it.</li>
+    <li>Pictures and the text read from them are never included in crash reports or backups.</li>
+  </ul>
+
   <h2>Settings stored on your phone</h2>
-  <p>The app remembers four display choices: the theme, the masking symbol, and how many digits of a card number to reveal and from which end. These are stored on your device. They can be included in your phone&rsquo;s Android backup or device-to-device transfer. Nothing else the app stores is included.</p>
+  <p>The app remembers five display choices: the theme, the masking symbol, how many digits of a card number to reveal and from which end, and whether pictures are covered with black boxes or pixelation. These are stored on your device. They can be included in your phone&rsquo;s Android backup or device-to-device transfer. Nothing else the app stores is included.</p>
 
   <h2>Advertising: Google AdMob</h2>
   <p>The app shows banner and full-screen ads served by Google AdMob. To show ads and measure how they perform, AdMob may collect your device&rsquo;s advertising ID, IP address, information about your device, and how you interact with ads.</p>
@@ -95,20 +104,24 @@
   </ul>
   <p>Crash reports do not contain any text you entered and are not used for advertising. Firebase keeps them for 90 days and then deletes them. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
 
+  <h2>Text recognition: Google ML Kit</h2>
+  <p>The text recognition that reads your pictures runs entirely on your device. Google ML Kit may send Google anonymous diagnostics about how it performs: your device model and Android version, the app&rsquo;s name and version, a per-installation identifier that does not identify you, and technical details such as how long recognition took and any error codes. It does not send the picture or the text in it. See <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>.</p>
+
   <h2>App updates: Google Play</h2>
   <p>When the app starts, it asks the Google Play Store whether a newer version is available, so it can offer you the update. This check is handled by Google Play under the Google Privacy Policy.</p>
 
   <h2>Permissions</h2>
   <ul>
-    <li><strong>Internet and network state</strong>: used only for ads, crash reports and the update check. Masking works without a connection.</li>
+    <li><strong>Internet and network state</strong>: used only for ads, crash reports, the update check and ML Kit&rsquo;s diagnostics. Masking text and pictures works without a connection.</li>
+    <li><strong>Photos</strong>: the app asks for no storage or photo permission. Android&rsquo;s photo picker gives it access to the one picture you choose, and saving needs no permission on Android 10 and later.</li>
     <li><strong>Advertising ID</strong>: used by Google AdMob, as described above.</li>
   </ul>
 
   <h2>Sharing your information</h2>
-  <p>We do not sell your data, and we do not share it with anyone other than the Google services named above, which act on our behalf. We do not receive the text you mask at all.</p>
+  <p>We do not sell your data, and we do not share it with anyone other than the Google services named above, which act on our behalf. We do not receive the text or pictures you mask at all.</p>
 
   <h2>Security</h2>
-  <p>Data sent to Google AdMob, Firebase Crashlytics and Google Play is encrypted in transit.</p>
+  <p>Data sent to Google AdMob, Firebase Crashlytics, Google ML Kit and Google Play is encrypted in transit.</p>
 
   <h2>Your choices</h2>
   <ul>

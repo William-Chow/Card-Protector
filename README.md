@@ -1,18 +1,19 @@
 # Card Protector
 
-An Android app that masks card numbers and other sensitive details in text, on
-the device, so the text can be shared safely. Published on Google Play as
+An Android app that hides card numbers and other sensitive details in
+screenshots, photos and text, on the device, so they can be shared safely. Published on Google Play as
 **Card Number Protector** (`com.kotlin.card`); the launcher name is **Card Pro**.
 
-Nothing the user types, pastes or selects ever leaves the phone. See the
+Nothing the user types, pastes, selects or picks ever leaves the phone. See the
 [privacy policy](https://william-chow.github.io/Card-Protector/privacy-policy.html).
 
 ## What it does
 
-Three ways in:
+Four ways in:
 
 | Entry point | Where | What happens |
 |---|---|---|
+| **Photo** | Main screen, or *Share → Card Pro* on any image | The picture's text is read on the device (ML Kit, bundled model), run through the redactor below, and every hidden character is covered with a black box or coarse pixelation. The user drags to cover more and taps a box to uncover it, then shares or saves a new image built from pixels (no EXIF). |
 | **Single card** | Main screen | Type or paste one card number; the masked form updates live, with brand and Luhn hints, and can be copied, shared or exported as an image. |
 | **Batch text** | Main screen | Paste any text; every sensitive value in it is masked at once. |
 | **Redact** | Text-selection toolbar in any app | Select text, tap *Redact*, and replace it in place with the masked version (or copy it). |
@@ -34,6 +35,17 @@ What it finds, in the order a conflict is resolved:
 
 The Reveal control only ever governs card numbers; every other type has a
 fixed, safe default.
+
+## How a picture is covered
+
+`photo/PhotoScanner.kt` reads the text with one box per character (ML Kit's
+`Symbol`s; a word without them is split evenly), joining words with a space and
+lines with a line break, neither of which has a box. Long screenshots are read in
+overlapping slices, each block kept by exactly one slice. `filter/HiddenChars.kt`
+runs the ordinary redactor over each block with a private-use mask glyph and
+aligns input against output, so the picture hides exactly what the Text screen
+would — the Reveal setting included. `photo/RegionPlanner.kt` turns each hidden
+run on a line into one padded cover. Both are plain Kotlin and tested on the JVM.
 
 ## How the engine works
 
@@ -64,8 +76,9 @@ corpus of ordinary text (`app/src/test/resources/fp_corpus.txt`).
 app/src/main/java/com/kotlin/card/
   filter/          redaction engine (pure Kotlin)
     detect/        one detector per sensitive type
+  photo/           the photo screen: text reading, cover planning, export
   ui/              Compose screens, the Redact sheet, ads consent, in-app updates
-  data/            the four stored display preferences
+  data/            the five stored display preferences
 app/src/test/      JVM unit tests for the engine and the UI decisions
 docs/              the privacy policy, served by GitHub Pages
 ```
@@ -120,11 +133,19 @@ tracked.
 
 - Text being masked is processed only on the device. It is never stored,
   backed up, logged or sent anywhere, and never appears in crash reports.
-- Only the four display preferences in `RedactPrefs` are included in Android
+- Pictures are read through the system photo picker or a share, never written
+  back, and recognised on the device by ML Kit's bundled model. The covered copy
+  goes to the app's cache (for sharing, latest only) or Pictures/Card Pro.
+- Only the five display preferences in `RedactPrefs` are included in Android
   backups; the backup rules in `res/xml/` are allowlists.
 - Third-party services: Google AdMob (ads, behind the UMP consent form in the
-  EEA and UK), Firebase Crashlytics (crash reports) and Google Play In-App
-  Updates.
+  EEA and UK), Firebase Crashlytics (crash reports), Google ML Kit text
+  recognition (on device; sends anonymous diagnostics only) and Google Play
+  In-App Updates.
+- Ads: one banner on the main screen, fenced off from the tabs below it; an
+  interstitial only after a finished action, never for the first two in a
+  session and at most every four minutes. None on the photo screen or the
+  Redact sheet.
 
 If the data the app collects changes, update `docs/privacy-policy.html` and the
 Data safety form in Play Console together.
