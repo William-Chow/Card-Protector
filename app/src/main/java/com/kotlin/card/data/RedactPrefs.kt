@@ -16,7 +16,9 @@ val MASK_SYMBOLS = listOf('*', '•', '#', 'x', '$', '!', '@', '%', '^', '&')
  * Five presentation toggles — theme, mask glyph, reveal mode, reveal count, and
  * how the photo screen covers things — so the redaction sheet and the photo
  * screen honour the choices made on the main screen, and so the theme stops
- * resetting on every cold start.
+ * resetting on every cold start. One counter rides along: how many things the
+ * user has finished, which times the rating request and says nothing about
+ * what they redacted.
  *
  * **No input or output text is ever written here, and none ever should be.**
  * This file is the one thing `xml/backup_rules.xml` and
@@ -57,6 +59,14 @@ class RedactPrefs(context: Context) {
         get() = CoverStyle.entries.getOrElse(prefs.getInt(KEY_COVER_STYLE, 0)) { CoverStyle.Solid }
         set(value) = prefs.edit().putInt(KEY_COVER_STYLE, value.ordinal).apply()
 
+    /**
+     * How many things the user has finished — a copy from the main button, a
+     * picture shared or saved — counted only to time the rating request.
+     */
+    var finishedActions: Int
+        get() = prefs.getInt(KEY_FINISHED_ACTIONS, 0)
+        set(value) = prefs.edit().putInt(KEY_FINISHED_ACTIONS, value).apply()
+
     /** The stored choices as the redactor sees them. */
     fun maskPolicy(): MaskPolicy {
         val (leading, trailing) = keepCounts(maskMode, keepN)
@@ -70,5 +80,6 @@ class RedactPrefs(context: Context) {
         const val KEY_MASK_MODE = "maskMode"
         const val KEY_KEEP_N = "keepN"
         const val KEY_COVER_STYLE = "coverStyle"
+        const val KEY_FINISHED_ACTIONS = "finishedActions"
     }
 }

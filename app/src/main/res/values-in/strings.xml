@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Bahasa Indonesia.
+
+    The folder is values-in, not values-id: "in" is the code Android's resource
+    system has always used for Indonesian, and every device resolves an id-ID
+    locale to it.
+
+    The store listing is in Indonesian, and Indonesian phones otherwise fell
+    through to English: Android does not fall back from Indonesian to Malay.
+    Informal "kamu" throughout, the register the listing uses.
+
+    action_redact is "Sensor" here, and the Indonesian listing tells people to
+    tap "Sensor" in the text menu; change the two together.
+-->
+<resources>
+    <string name="app_name">Card Pro</string>
+    <string name="action_redact">Sensor</string>
+
+    <!-- ── Layar utama ─────────────────────────────────────────────────────── -->
+    <string name="on_device">Di perangkat</string>
+    <string name="tab_photo">Foto</string>
+    <string name="tab_single">Kartu</string>
+    <string name="tab_batch">Teks</string>
+    <string name="card_number">Nomor Kartu</string>
+
+    <string name="action_copy">Salin</string>
+    <string name="action_share">Bagikan</string>
+    <string name="action_image">Gambar</string>
+    <string name="action_clear">Hapus</string>
+    <string name="action_copy_result">Salin hasil</string>
+    <string name="cta_copy_card">Salin kartu tersamar</string>
+    <string name="cta_copy_text">Salin teks tersamar</string>
+    <string name="cta_choose_photo">Pilih screenshot atau foto</string>
+
+    <string name="copied_card">Kartu tersamar disalin</string>
+    <string name="copied_text">Teks tersamar disalin</string>
+    <string name="batch_over_limit">Melebihi batas %1$d KB — tempel bagian yang lebih kecil</string>
+
+    <string name="batch_hint">Tempel teks untuk disamarkan</string>
+    <string name="batch_found">%1$s ditemukan</string>
+    <string name="batch_nothing">Tidak ada data sensitif</string>
+    <string name="result">Hasil</string>
+    <string name="result_placeholder">Teks tersamar muncul di sini</string>
+
+    <!-- ── Tab Foto ────────────────────────────────────────────────────────── -->
+    <string name="photo_intro_title">Sembunyikan data di screenshot</string>
+    <string name="photo_intro_body">Card Pro membaca gambar langsung di ponsel ini dan menutup nomor kartu, nomor telepon, email, nomor IC, rekening bank, dan kata sandi untukmu. Seret di atas apa pun yang ingin kamu sembunyikan, seperti nama atau alamat.</string>
+    <string name="photo_intro_tip">Lebih cepat: setelah mengambil screenshot, ketuk Bagikan lalu pilih Card Pro.</string>
+
+    <!-- ── Layar foto ──────────────────────────────────────────────────────── -->
+    <string name="photo_title">Sembunyikan data</string>
+    <string name="photo_close">Tutup</string>
+    <string name="photo_undo">Urungkan</string>
+    <string name="photo_reading">Membaca gambar di ponsel ini…</string>
+    <string name="photo_found">Ditutup: %1$s</string>
+    <string name="photo_none">Tidak ada data sensitif. Seret di atas apa pun yang ingin kamu sembunyikan.</string>
+    <string name="photo_hint">Seret untuk menutup lagi · ketuk kotak untuk membukanya</string>
+    <string name="photo_style_solid">Kotak hitam</string>
+    <string name="photo_style_pixelate">Piksel</string>
+    <string name="photo_share">Bagikan</string>
+    <string name="photo_save">Simpan</string>
+    <string name="photo_saved">Disimpan ke Pictures/Card Pro</string>
+    <string name="photo_save_failed">Gambar tidak bisa disimpan</string>
+    <string name="photo_open_failed">Gambar ini tidak bisa dibuka. Coba gambar lain.</string>
+    <string name="photo_privacy">Dibaca di ponsel ini, tidak pernah diunggah. Data lokasi dan kamera tidak ikut tersalin.</string>
+    <string name="photo_a11y">Gambar sedang diedit, %1$d area ditutup. Seret untuk menutup lagi, ketuk kotak untuk menghapusnya.</string>
+
+    <!-- ── Kontrol Tampilkan ───────────────────────────────────────────────── -->
+    <string name="reveal_title">Tampilkan — hanya nomor kartu</string>
+    <string name="reveal_subtitle">Jenis lain memakai pengaturan aman yang tetap.</string>
+    <string name="mode_last">Akhir</string>
+    <string name="mode_first">Awal</string>
+    <string name="mode_first6_last4">6 + 4</string>
+    <string name="reveal_first6_last4">Menampilkan 6 awal + 4 akhir</string>
+    <string name="reveal_none">Menyamarkan semua digit</string>
+    <string name="reveal_last_n">Menyisakan %1$d akhir</string>
+    <string name="reveal_first_n">Menyisakan %1$d awal</string>
+
+    <!-- ── Pemilih simbol samaran ──────────────────────────────────────────── -->
+    <string name="masked">Disamarkan dengan</string>
+    <string name="mask_with">Samarkan dengan %1$s</string>
+    <string-array name="mask_symbol_names">
+        <item>bintang</item>
+        <item>titik bulat</item>
+        <item>pagar</item>
+        <item>huruf x</item>
+        <item>tanda dolar</item>
+        <item>tanda seru</item>
+        <item>tanda at</item>
+        <item>tanda persen</item>
+        <item>tanda sisipan</item>
+        <item>ampersan</item>
+    </string-array>
+
+    <!-- ── Kartu utama ─────────────────────────────────────────────────────── -->
+    <string name="hero_footer_masked">Disamarkan di perangkat ini</string>
+    <string name="image_footer">Disamarkan di perangkat · Card Pro</string>
+    <string name="hero_footer_empty">Kartu tersamarmu muncul di sini</string>
+    <string name="hero_valid">✓ valid</string>
+    <string name="hero_a11y">Kartu %1$s, %2$s</string>
+    <string name="hero_a11y_showing">%1$s, menampilkan %2$s</string>
+    <string name="hero_a11y_valid">%1$s, checksum valid</string>
+    <plurals name="digits_hidden">
+        <item quantity="other">%1$d digit disembunyikan</item>
+    </plurals>
+
+    <!-- ── Menu lainnya ────────────────────────────────────────────────────── -->
+    <string name="theme_menu">Tema, saat ini %1$s</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="privacy_options">Opsi privasi</string>
+
+    <!-- ── Update dalam aplikasi ───────────────────────────────────────────── -->
+    <string name="update_downloaded">Update baru saja diunduh.</string>
+    <string name="update_restart">Mulai ulang</string>
+
+    <!-- ── Lembar PROCESS_TEXT ─────────────────────────────────────────────── -->
+    <string name="sheet_title_oversized">Card Pro · pilihan terlalu besar</string>
+    <string name="sheet_title_found">Card Pro · %1$s ditemukan</string>
+    <string name="sheet_title_none">Card Pro · tidak ada data sensitif</string>
+    <string name="sheet_oversized_body">Pilihan ini lebih dari %1$,d karakter. Pilih teks yang lebih pendek lalu coba lagi.</string>
+    <string name="action_replace">Ganti pilihan</string>
+    <string name="note_oversized">Tidak ada yang diubah.</string>
+    <string name="note_read_only">Teks di aplikasi itu tidak bisa diedit — salin versi tersamarnya saja.</string>
+    <string name="note_too_long">Terlalu panjang untuk diganti langsung — salin versi tersamarnya saja.</string>
+    <string name="note_replace_warning">Ganti akan mengubah teks di aplikasi lain itu. Ini tidak bisa diurungkan.</string>
+    <string name="note_nothing">Tidak ada yang perlu disamarkan, jadi tidak ada yang diganti.</string>
+    <string name="clip_label_redacted">Teks tersamar</string>
+    <string name="sheet_dismiss">Tutup</string>
+
+    <!-- ── Ringkasan "n ditemukan" ─────────────────────────────────────────── -->
+    <!-- Indonesian nouns do not inflect for number, so each of these carries
+         only the "other" form and Android resolves every count to it. -->
+    <plurals name="type_secret">
+        <item quantity="other">%1$d rahasia</item>
+    </plurals>
+    <plurals name="type_url">
+        <item quantity="other">%1$d tautan</item>
+    </plurals>
+    <plurals name="type_email">
+        <item quantity="other">%1$d email</item>
+    </plurals>
+    <plurals name="type_iban">
+        <item quantity="other">%1$d IBAN</item>
+    </plurals>
+    <plurals name="type_nric">
+        <item quantity="other">%1$d IC</item>
+    </plurals>
+    <plurals name="type_phone">
+        <item quantity="other">%1$d telepon</item>
+    </plurals>
+    <plurals name="type_expiry">
+        <item quantity="other">%1$d tanggal kedaluwarsa</item>
+    </plurals>
+    <plurals name="type_cvv">
+        <item quantity="other">%1$d CVV</item>
+    </plurals>
+    <plurals name="type_card">
+        <item quantity="other">%1$d kartu</item>
+    </plurals>
+    <plurals name="type_ip">
+        <item quantity="other">%1$d IP</item>
+    </plurals>
+</resources>

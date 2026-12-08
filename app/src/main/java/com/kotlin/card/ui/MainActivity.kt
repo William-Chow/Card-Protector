@@ -150,6 +150,8 @@ class MainActivity : ComponentActivity() {
 
     private var mInterstitialAd: InterstitialAd? = null
 
+    private val prefs by lazy { RedactPrefs(this) }
+
     /** Completed actions this session, and when the last interstitial showed. */
     private var completedActions = 0
     private var lastInterstitialAt = 0L
@@ -158,7 +160,8 @@ class MainActivity : ComponentActivity() {
      * Photo tab: the system photo picker (no storage permission, and the app
      * sees only the one picture chosen), then the editor. A finished export
      * there is a natural break, and the one place outside the main button where
-     * an interstitial may show.
+     * an interstitial may show. The editor reports RESULT_OK only for an export
+     * where it did not just ask for a rating — see [ReviewPrompt].
      */
     private val photoEditor = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -210,7 +213,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         consumeSharedText(intent)
-        val prefs = RedactPrefs(this)
         setContent {
             var themeMode by rememberSaveable(stateSaver = ThemeModeSaver) {
                 mutableStateOf(prefs.themeMode)
@@ -232,7 +234,11 @@ class MainActivity : ComponentActivity() {
                     sharedText = sharedText,
                     shareToken = shareToken,
                     prefs = prefs,
-                    onCommit = { maybeShowInterstitial() },
+                    onCommit = {
+                        // A copy is a finished action; the photo screen counts
+                        // its own, so the editor's result below does not.
+                        if (ReviewPrompt.countFinished(prefs)) ReviewPrompt.ask(this) else maybeShowInterstitial()
+                    },
                     onChoosePhoto = {
                         photoPicker.launch(
                             PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)

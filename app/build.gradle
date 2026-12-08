@@ -23,8 +23,8 @@ android {
         applicationId = "com.kotlin.card"
         minSdk = 28
         targetSdk = 36
-        versionCode = 8
-        versionName = "5.3"
+        versionCode = 9
+        versionName = "5.4"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -116,6 +116,8 @@ dependencies {
     implementation(libs.app.update)
     // For Kotlin users, also import the Kotlin extensions library for Play In-App Update:
     implementation(libs.app.update.ktx)
+    // Play's own rating sheet, asked for at most twice per install. See ReviewPrompt.
+    implementation libs.play.review
 
     // On-device text recognition for the photo screen. The bundled model ships
     // inside the app: no download, works offline, and pictures never leave the

@@ -1,4 +1,4 @@
-# Store listing — 5.3
+# Store listing — 5.3 / 5.4
 
 Default language: English (United States). Limits: title 30, short description 80,
 full description 4000 characters. `listing_check.py` in this folder counts them.
@@ -213,7 +213,7 @@ TEKS: SAMARKAN PESAN ATAU LOG
 Tempel teks apa pun — email, tiket dukungan, file log, chat — dan semua data sensitif di dalamnya disamarkan sekaligus. Salin atau bagikan hasilnya.
 
 SENSOR DI APLIKASI APA PUN
-Pilih teks di aplikasi chat, email, catatan, atau aplikasi apa pun, ketuk "Redact" di menu teks, dan pilihan itu diganti dengan salinan yang disamarkan.
+Pilih teks di aplikasi chat, email, catatan, atau aplikasi apa pun, ketuk "Sensor" di menu teks, dan pilihan itu diganti dengan salinan yang disamarkan.
 
 KARTU: BAGIKAN HANYA 4 DIGIT TERAKHIR
 Ketik atau tempel nomor kartu untuk mendapatkan versi tersamar seperti **** **** **** 1234. Pilih digit yang tetap terlihat, cek merek kartu dan checksum, lalu salin, bagikan, atau kirim sebagai gambar kartu.
@@ -228,9 +228,14 @@ PRIVASI SEJAK AWAL
 
 Card Pro gratis dan menampilkan iklan.
 
-# Release notes — 5.3 (versionCode 8)
+# Release notes — 5.4 (versionCode 9)
 
 Play limit: 500 characters per language.
+
+5.3 never reached users: 5.4 replaced it in review the same day, so these notes
+still describe the photo feature to people coming from 5.2. 5.4 adds the
+Indonesian interface (mentioned in the Indonesian notes only) and Play's rating
+sheet (not mentioned anywhere).
 
 <en-US>
 New: hide card numbers, phone numbers, emails and account numbers in screenshots and photos. Pick a picture or share one to Card Pro, check the boxes, then share or save a covered copy. Everything is read on your phone; nothing is uploaded.
@@ -255,4 +260,5 @@ Menos anuncios de pantalla completa, y los anuncios quedan lejos de los botones.
 <id>
 Baru: samarkan nomor kartu, nomor telepon, email, dan nomor rekening di screenshot dan foto. Pilih gambar atau bagikan ke Card Pro, periksa kotaknya, lalu bagikan atau simpan salinan yang sudah ditutup. Semua dibaca di ponselmu; tidak ada yang diunggah.
 Lebih sedikit iklan layar penuh, dan iklan dijauhkan dari tombol.
+Aplikasi kini tersedia dalam Bahasa Indonesia.
 </id>

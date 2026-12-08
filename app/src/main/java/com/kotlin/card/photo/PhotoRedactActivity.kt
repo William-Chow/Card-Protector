@@ -55,6 +55,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -65,6 +66,7 @@ import androidx.core.content.IntentCompat
 import com.kotlin.card.R
 import com.kotlin.card.data.RedactPrefs
 import com.kotlin.card.filter.summarizeCounts
+import com.kotlin.card.ui.ReviewPrompt
 import com.kotlin.card.ui.enableEdgeToEdgeFor
 import com.kotlin.card.ui.theme.CardProTheme
 import com.kotlin.card.ui.theme.ThemeMode
@@ -94,10 +96,18 @@ import kotlinx.coroutines.withContext
  */
 class PhotoRedactActivity : ComponentActivity() {
 
+    private val prefs by lazy { RedactPrefs(this) }
+
+    /**
+     * A rating request waiting for the user to come back from the share sheet.
+     * Asking while the chooser is opening would put Play's sheet behind it, or
+     * have Play drop it.
+     */
+    private var askWhenBack = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val uri = imageUri(intent)
-        val prefs = RedactPrefs(this)
         setContent {
             val darkTheme = when (prefs.themeMode) {
                 ThemeMode.System -> isSystemInDarkTheme()
@@ -112,10 +122,33 @@ class PhotoRedactActivity : ComponentActivity() {
                 PhotoRedactScreen(
                     uri = uri,
                     prefs = prefs,
-                    onExported = { setResult(RESULT_OK) },
+                    onExported = ::onExported,
                     onClose = ::finish
                 )
             }
+        }
+    }
+
+    /**
+     * A picture went out. Counts toward the rating request; when it is not
+     * asking, tells the Photo tab (if that is who opened this) it may show an
+     * interstitial. Share-sheet visitors never see one: nobody reads the result.
+     */
+    private fun onExported(viaShare: Boolean) {
+        if (!ReviewPrompt.countFinished(prefs)) {
+            setResult(RESULT_OK)
+            return
+        }
+        // An earlier export this visit may have set OK; one interruption is enough.
+        setResult(RESULT_CANCELED)
+        if (viaShare) askWhenBack = true else ReviewPrompt.ask(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (askWhenBack) {
+            askWhenBack = false
+            ReviewPrompt.ask(this)
         }
     }
 
@@ -144,10 +177,13 @@ private val CoversSaver = Saver<List<Box>, FloatArray>(
 private fun PhotoRedactScreen(
     uri: Uri?,
     prefs: RedactPrefs,
-    onExported: () -> Unit,
+    onExported: (viaShare: Boolean) -> Unit,
     onClose: () -> Unit
 ) {
     val context = LocalContext.current
+    // Strings through LocalResources, which follows a configuration change
+    // (a language switch while the screen is open); LocalContext does not.
+    val resources = LocalResources.current
     val colors = MaterialTheme.colorScheme
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
@@ -207,11 +243,11 @@ private fun PhotoRedactScreen(
             val image = withContext(Dispatchers.Default) { renderCovered(photo.bitmap, covers, style) }
             if (save && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val ok = withContext(Dispatchers.IO) { savePhoto(context, image, photo.isJpeg) }
-                if (ok) onExported()
-                snackbar.showSnackbar(context.getString(if (ok) R.string.photo_saved else R.string.photo_save_failed))
+                if (ok) onExported(false)
+                snackbar.showSnackbar(resources.getString(if (ok) R.string.photo_saved else R.string.photo_save_failed))
             } else {
                 withContext(Dispatchers.IO) { sharePhoto(context, image, photo.isJpeg) }
-                onExported()
+                onExported(true)
             }
             busy = false
         }
