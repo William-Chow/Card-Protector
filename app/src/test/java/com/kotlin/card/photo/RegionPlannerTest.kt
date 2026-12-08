@@ -45,6 +45,19 @@ class RegionPlannerTest {
     }
 
     @Test
+    fun `a cover pads wide at a word edge and tight against a visible letter`() {
+        // "+60 12-345 6789" keeps "+60" and "789": the hidden run starts a word
+        // (after the space at x 30..40) and ends inside "6789", right where "7"
+        // begins at x 120.
+        val plan = planRegions(listOf(block("+60 12-345 6789")), policy)
+        val cover = plan.regions.single()
+        assertTrue("reaches well left of the first hidden digit", cover.left <= 34f)
+        assertTrue("leaves the 0 of +60 alone", cover.left >= 30f)
+        assertTrue("covers all of the 6", cover.right >= 120f)
+        assertTrue("barely touches the 7", cover.right <= 124f)
+    }
+
+    @Test
     fun `covers never span two lines`() {
         val plan = planRegions(
             listOf(block("Kad 4111111111111111", "IC 901231-14-5678")),

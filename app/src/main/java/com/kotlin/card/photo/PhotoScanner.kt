@@ -83,7 +83,7 @@ object PhotoScanner {
                 boxes += null
             }
             line.elements.forEachIndexed { elementIndex, element ->
-                if (elementIndex > 0) {
+                if (elementIndex > 0 && !touches(line.elements[elementIndex - 1], element)) {
                     text.append(' ')
                     boxes += null
                 }
@@ -93,11 +93,34 @@ object PhotoScanner {
         return OcrBlock(text.toString(), boxes)
     }
 
+    /**
+     * Whether two neighbouring words are really one, split by the reader. It
+     * reads `siti.aminah@gmail.com` as `siti.aminah` and `@gmail.com`; joined
+     * back with a space, that is no longer an address and nothing gets covered.
+     * Only a split at an `@` is undone, and only when the two sit closer than a
+     * normal word space.
+     */
+    private fun touches(left: Text.Element, right: Text.Element): Boolean {
+        if (!left.text.endsWith('@') && !right.text.startsWith('@')) return false
+        val a = left.boundingBox ?: return false
+        val b = right.boundingBox ?: return false
+        return b.left - a.right < maxOf(a.height(), b.height()) * 0.3f
+    }
+
     private fun appendElement(element: Text.Element, dy: Float, text: StringBuilder, boxes: MutableList<Box?>) {
         val symbols = element.symbols
         if (symbols.isNotEmpty() && symbols.joinToString("") { it.text } == element.text) {
-            for (symbol in symbols) {
-                val box = symbol.boundingBox ?: element.boundingBox
+            val word = element.boundingBox
+            symbols.forEachIndexed { index, symbol ->
+                val box = symbol.boundingBox?.let { Rect(it) } ?: word
+                // Per-letter boxes run tighter than the word's own box, so a
+                // cover that starts at a word's first letter could leave a
+                // sliver of that letter showing. Stretch the outer letters to the
+                // word's edges.
+                if (box != null && word != null && box !== word) {
+                    if (index == 0) box.left = minOf(box.left, word.left)
+                    if (index == symbols.lastIndex) box.right = maxOf(box.right, word.right)
+                }
                 appendSpread(symbol.text, box, dy, text, boxes)
             }
         } else {

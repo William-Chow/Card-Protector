@@ -116,9 +116,28 @@ private fun coversFor(block: OcrBlock, hidden: BooleanArray): List<Box> {
     val covers = ArrayList<Box>()
     val text = block.text
     var run: Box? = null
+    var first = -1
+    var last = -1
     var index = 0
+    // A character with no box of its own — the space or line break the reader
+    // put between two words — or the edge of the block.
+    fun wordEdge(at: Int): Boolean = at < 0 || at >= text.length || block.boxes[at] == null
     fun close() {
-        run?.let { box -> covers += box.inflate(maxOf(2f, box.height * 0.15f)) }
+        run?.let { box ->
+            // Where a cover meets a visible letter of the same word, that
+            // letter's box is accurate enough for a small margin. Where it
+            // starts or ends a word, the reader's box can fall well short of the
+            // glyph (it missed half of a leading "4" by 14px of 41), and the gap
+            // to the next word leaves room for a wide one.
+            val tight = maxOf(3f, box.height * 0.15f)
+            val wide = maxOf(4f, box.height * 0.4f)
+            covers += Box(
+                box.left - if (wordEdge(first - 1)) wide else tight,
+                box.top - maxOf(2f, box.height * 0.15f),
+                box.right + if (wordEdge(last + 1)) wide else tight,
+                box.bottom + maxOf(2f, box.height * 0.15f)
+            )
+        }
         run = null
     }
     while (index < text.length) {
@@ -127,7 +146,11 @@ private fun coversFor(block: OcrBlock, hidden: BooleanArray): List<Box> {
             c == '\n' -> close()
             hidden[index] -> {
                 val box = block.boxes[index]
-                if (box != null) run = run?.union(box) ?: box
+                if (box != null) {
+                    if (run == null) first = index
+                    last = index
+                    run = run?.union(box) ?: box
+                }
             }
             isBridge(c) && run != null -> {
                 // Keep the run open only if the next character that is not a
