@@ -23,8 +23,8 @@ android {
         applicationId = "com.kotlin.card"
         minSdk = 28
         targetSdk = 36
-        versionCode = 9
-        versionName = "5.4"
+        versionCode = 10
+        versionName = "5.5"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -62,9 +62,11 @@ android {
             // the bundle. Play flagged it on 5.2.
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            // Production AdMob unit IDs (only used in signed release builds).
-            buildConfigField "String", "ADMOB_BANNER", "\"ca-app-pub-4541063798492496/2428797453\""
-            buildConfigField "String", "ADMOB_INTERSTITIAL", "\"ca-app-pub-4541063798492496/3877610492\""
+            // Production AdMob unit IDs (only used in signed release builds). New units
+            // from 5.5 on; the old ones (…/2428797453, …/3877610492) stay for 5.0–5.4
+            // until few people run those, then get deleted to cut off their misclicks.
+            buildConfigField "String", "ADMOB_BANNER", "\"ca-app-pub-4541063798492496/9111190259\""
+            buildConfigField "String", "ADMOB_INTERSTITIAL", "\"ca-app-pub-4541063798492496/6486181867\""
             if (keystorePropertiesFile.exists()) {
                 signingConfig = signingConfigs.release
             }

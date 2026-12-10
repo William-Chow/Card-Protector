@@ -2,6 +2,8 @@ package com.kotlin.card.ui
 
 import android.content.ClipData
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -121,6 +123,17 @@ private const val INTERSTITIAL_FREE_ACTIONS = 2
 private const val INTERSTITIAL_MIN_GAP_MS = 4 * 60 * 1000L
 
 /**
+ * No interstitial in the first day after install: someone still finding their
+ * way around is the likeliest to tap one by accident. Updating keeps the
+ * original install time, so people coming from an older version are unaffected.
+ */
+private const val INSTALL_GRACE_MS = 24 * 60 * 60 * 1000L
+
+/** A clock set back before the install time counts as still inside the grace day. */
+internal fun inInstallGrace(firstInstallTime: Long, now: Long): Boolean =
+    now - firstInstallTime < INSTALL_GRACE_MS
+
+/**
  * The largest paste the batch field accepts. One rule bounds two things: the
  * saved-state Binder transaction that carries this text across a recreation, and
  * the per-keystroke scan cost of the redactor.
@@ -155,6 +168,17 @@ class MainActivity : ComponentActivity() {
     /** Completed actions this session, and when the last interstitial showed. */
     private var completedActions = 0
     private var lastInterstitialAt = 0L
+
+    private val firstInstallTime by lazy {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0))
+        } else {
+            @Suppress("DEPRECATION")
+            packageManager.getPackageInfo(packageName, 0)
+        }.firstInstallTime
+    }
+
+    private fun inInstallGrace() = inInstallGrace(firstInstallTime, System.currentTimeMillis())
 
     /**
      * Photo tab: the system photo picker (no storage permission, and the app
@@ -309,7 +333,8 @@ class MainActivity : ComponentActivity() {
         if (!adConsent.canRequestAds) return
         adsAllowed = true
         if (adsInitialized.compareAndSet(false, true)) {
-            MobileAds.initialize(this) { loadInterstitial() }
+            // The banner still loads on the install day; only the interstitial waits.
+            MobileAds.initialize(this) { if (!inInstallGrace()) loadInterstitial() }
         }
     }
 
@@ -350,6 +375,7 @@ class MainActivity : ComponentActivity() {
         // Without this the reload below would fire an ad request on a user who
         // declined, or who was never asked because no form is published yet.
         if (!adsAllowed) return
+        if (inInstallGrace()) return
         completedActions++
         if (completedActions <= INTERSTITIAL_FREE_ACTIONS) return
         val now = android.os.SystemClock.elapsedRealtime()
@@ -554,11 +580,16 @@ class MainActivity : ComponentActivity() {
                 // what stops an empty 50dp gap sitting under the header for
                 // every user who declined or was never asked.
                 if (adsAllowed) {
+                    // The slot holds the banner's full 50dp from the start. An
+                    // AdView is 0dp tall until its ad arrives, so without this the
+                    // tabs jumped down the moment it loaded, under a finger already
+                    // on its way to them.
                     AndroidView(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 14.dp)
-                            .padding(top = 4.dp),
+                            .padding(top = 4.dp)
+                            .height(50.dp),
                         factory = { ctx ->
                             AdView(ctx).apply {
                                 setAdSize(AdSize.BANNER)

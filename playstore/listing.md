@@ -228,6 +228,30 @@ PRIVASI SEJAK AWAL
 
 Card Pro gratis dan menampilkan iklan.
 
+# Release notes — 5.5 (versionCode 10)
+
+Nothing a user can see changed: 5.5 only moves the banner and interstitial to
+new AdMob units, so the notes stay generic.
+
+<en-US>
+Minor fixes and improvements.
+</en-US>
+<ms-MY>
+Pembaikan kecil dan penambahbaikan.
+</ms-MY>
+<de-DE>
+Kleine Fehlerbehebungen und Verbesserungen.
+</de-DE>
+<pt-BR>
+Pequenas correções e melhorias.
+</pt-BR>
+<es-419>
+Pequeñas correcciones y mejoras.
+</es-419>
+<id>
+Perbaikan kecil dan peningkatan.
+</id>
+
 # Release notes — 5.4 (versionCode 9)
 
 Play limit: 500 characters per language.
